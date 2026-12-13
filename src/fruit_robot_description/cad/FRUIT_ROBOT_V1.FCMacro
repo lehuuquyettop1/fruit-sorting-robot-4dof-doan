@@ -1,0 +1,121 @@
+# -*- coding: utf-8 -*-
+# FreeCAD macro: FRUIT_ROBOT_V1. All dimensions in mm, angles in degrees.
+import os
+import math
+import json
+import FreeCAD as App
+import Part
+import MeshPart
+from FreeCAD import Vector as V
+
+OUT = os.path.expanduser('~/fruit_sorting_ws/cad/FRUIT_ROBOT_V1')
+L1, L2, L3, L4 = 150.0, 250.0, 220.0, 120.0
+BASE_H, BASE_R = 30.0, 100.0
+GAP = 80.0  # assembly preview opening; range 0..100 mm
+POSE = [0.0, -55.0, 65.0, 80.0]  # +Y rotates +X toward -Z; TCP points down
+os.makedirs(OUT, exist_ok=True)
+os.makedirs(os.path.join(OUT, 'meshes'), exist_ok=True)
+os.makedirs(os.path.join(OUT, 'step'), exist_ok=True)
+
+# Geometry is defined in each link's own zero-pose coordinate frame.
+def box(x,y,z,dx,dy,dz):
+    return Part.makeBox(dx,dy,dz,V(x,y,z))
+def cyl_y(x,y,z,r,h):
+    return Part.makeCylinder(r,h,V(x,y,z),V(0,1,0))
+def union(*items):
+    result=items[0]
+    for item in items[1:]:
+        result=result.fuse(item)
+    return result.removeSplitter()
+def arm(length, width, height, root_radius, end_radius):
+    return union(box(0,-width/2,-height/2,length,width,height),
+                 cyl_y(0,-width/2,0,root_radius,width),
+                 cyl_y(length,-width/2,0,end_radius,width))
+
+base = Part.makeCylinder(BASE_R,BASE_H)
+# J1 is at top of base; J2 is at absolute Z=L1.
+h = L1-BASE_H
+shoulder = union(Part.makeCylinder(50,h-30),
+                 box(-30,-43,h-40,60,86,15),
+                 box(-29,-43,h-30,58,12,30),
+                 box(-29,31,h-30,58,12,30),
+                 cyl_y(0,-43,h,30,12),cyl_y(0,31,h,30,12))
+# Side-by-side lap joints: adjacent arms have different Y offsets locally.
+upper = arm(L2,54,42,29,28)
+# Narrow fork at distal end of upper: replace central material around J3.
+upper = upper.cut(box(L2-32,-16,-35,65,32,70)).removeSplitter()
+fore = arm(L3,28,32,26,22)
+# Forearm distal end is a tongue; wrist root has a fork around it.
+wrist = union(box(18,-23,-16,42,46,32),
+              box(-8,-23,-16,32,8,32),box(-8,15,-16,32,8,32),
+              cyl_y(0,-23,0,22,8),cyl_y(0,15,0,22,8))
+gripper = box(0,-66,-17,25,132,34)
+# Fingers in their own frames: positive X extends toward the fruit.
+# Finger origins at +/-6 mm; each travels outward 0..50 mm.
+finger = box(12,-6,-12,53,12,24)
+parts = [('base_link',base,(0.25,0.28,0.32)),
+         ('shoulder_link',shoulder,(0.55,0.58,0.62)),
+         ('upper_arm_link',upper,(0.12,0.36,0.82)),
+         ('forearm_link',fore,(0.12,0.36,0.82)),
+         ('wrist_link',wrist,(0.55,0.58,0.62)),
+         ('gripper_base_link',gripper,(0.25,0.28,0.32)),
+         ('left_finger_link',finger,(0.94,0.48,0.12)),
+         ('right_finger_link',finger.copy(),(0.94,0.48,0.12))]
+
+# Export each link in local coordinates, without assembly pose transforms.
+localdoc = App.newDocument('FruitRobotLocal')
+for name, shape, color in parts:
+    if shape.isNull() or not shape.isValid() or shape.Volume <= 0:
+        raise RuntimeError('Invalid CAD shape: '+name)
+    obj=localdoc.addObject('Part::Feature',name)
+    obj.Shape=shape
+    localdoc.recompute()
+    Part.export([obj],os.path.join(OUT,'step',name+'.step'))
+    mesh=MeshPart.meshFromShape(Shape=shape,LinearDeflection=0.15,AngularDeflection=0.15,Relative=False)
+    mesh.write(os.path.join(OUT,'meshes',name+'.stl'))
+App.closeDocument(localdoc.Name)
+
+# Assembly display pose with exact kinematic chain.
+def placement(xyz,axis=V(0,0,1),angle=0):
+    return App.Placement(V(*xyz),App.Rotation(axis,angle))
+p0=placement((0,0,0))
+p1=p0.multiply(placement((0,0,BASE_H),V(0,0,1),POSE[0]))
+p2=p1.multiply(placement((0,0,h),V(0,1,0),POSE[1]))
+p3=p2.multiply(placement((L2,0,0),V(0,1,0),POSE[2]))
+p4=p3.multiply(placement((L3,0,0),V(0,1,0),POSE[3]))
+pg=p4.multiply(placement((60,0,0)))
+pl=pg.multiply(placement((0,6+GAP/2,0)))
+pr=pg.multiply(placement((0,-6-GAP/2,0)))
+placements=[p0,p1,p2,p3,p4,pg,pl,pr]
+doc=App.newDocument('FRUIT_ROBOT_V1')
+objs=[]
+for (name,shape,color),pose in zip(parts,placements):
+    obj=doc.addObject('Part::Feature',name)
+    obj.Label=name
+    obj.Shape=shape.copy()
+    obj.Placement=pose
+    if App.GuiUp:
+        obj.ViewObject.ShapeColor=color
+        obj.ViewObject.LineColor=(0.18,0.18,0.18)
+    objs.append(obj)
+doc.recompute()
+doc.saveAs(os.path.join(OUT,'FRUIT_ROBOT_V1.FCStd'))
+Part.export(objs,os.path.join(OUT,'step','FRUIT_ROBOT_V1_assembly.step'))
+# Metadata for later URDF conversion; CAD/STL coordinates are millimetres.
+meta={'units':'mm','urdf_mesh_scale':[0.001]*3,'preview_joint_angles_deg':POSE,
+      'links':[n for n,s,c in parts], 'joints':[
+      {'name':'joint_1','parent':'base_link','child':'shoulder_link','xyz_mm':[0,0,BASE_H],'axis':[0,0,1]},
+      {'name':'joint_2','parent':'shoulder_link','child':'upper_arm_link','xyz_mm':[0,0,h],'axis':[0,1,0]},
+      {'name':'joint_3','parent':'upper_arm_link','child':'forearm_link','xyz_mm':[L2,0,0],'axis':[0,1,0]},
+      {'name':'joint_4','parent':'forearm_link','child':'wrist_link','xyz_mm':[L3,0,0],'axis':[0,1,0]},
+      {'name':'gripper_base_joint','type':'fixed','parent':'wrist_link','child':'gripper_base_link','xyz_mm':[60,0,0]},
+      {'name':'left_finger_joint','type':'prismatic','parent':'gripper_base_link','child':'left_finger_link','xyz_mm':[0,6,0],'axis':[0,1,0],'limits_mm':[0,50]},
+      {'name':'right_finger_joint','type':'prismatic','parent':'gripper_base_link','child':'right_finger_link','xyz_mm':[0,-6,0],'axis':[0,-1,0],'limits_mm':[0,50]},
+      {'name':'tool_joint','type':'fixed','parent':'gripper_base_link','child':'tool0','xyz_mm':[L4-60,0,0]}]}
+with open(os.path.join(OUT,'kinematics.json'),'w',encoding='utf-8') as f:
+    json.dump(meta,f,indent=2)
+if App.GuiUp:
+    import FreeCADGui as Gui
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+App.Console.PrintMessage('\nFRUIT_ROBOT_V1 exported to: '+OUT+'\n')

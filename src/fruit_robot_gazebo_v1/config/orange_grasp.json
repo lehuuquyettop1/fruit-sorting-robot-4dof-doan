@@ -1,0 +1,7 @@
+{
+  "open_width_m": 0.096,
+  "closed_width_m": 0.036,
+  "close_time_s": 1.2,
+  "tcp_z_offset_m": -0.005,
+  "hold_command_s": 5.15
+}

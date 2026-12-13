@@ -1,0 +1,719 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="fruit_robot_v1">
+  <link name="world"/>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 -6.13768087e-19 0.015" rpy="0 0 0"/>
+      <mass value="2"/>
+      <inertia ixx="0.00514533961" ixy="-2.998561649e-20" ixz="-0" iyy="0.00514533961" iyz="5.631673596e-20" izz="0.009990679219"/>
+    </inertial>
+    <visual name="base_pad">
+      <origin xyz="0.00000 0.00000 0.00250" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.09600" length="0.00500"/>
+      </geometry>
+      <material name="cobot_rubber">
+        <color rgba="0.08 0.09 0.10 1"/>
+      </material>
+    </visual>
+    <visual name="base_flange">
+      <origin xyz="0.00000 0.00000 0.01000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.09200" length="0.01000"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="base_body">
+      <origin xyz="0.00000 0.00000 0.02100" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.07200" length="0.01600"/>
+      </geometry>
+      <material name="cobot_pearl_white">
+        <color rgba="0.94 0.95 0.97 1"/>
+      </material>
+    </visual>
+    <visual name="base_led_ring">
+      <origin xyz="0.00000 0.00000 0.01550" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.07400" length="0.00350"/>
+      </geometry>
+      <material name="cobot_cyan_led">
+        <color rgba="0.05 0.82 0.96 1"/>
+      </material>
+    </visual>
+    <visual name="base_bearing">
+      <origin xyz="0.00000 0.00000 0.02900" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.06400" length="0.00500"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="base_bolt_0">
+      <origin xyz="0.08200 0.00000 0.01600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.00380" length="0.00400"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="base_bolt_1">
+      <origin xyz="0.05798 0.05798 0.01600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.00380" length="0.00400"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="base_bolt_2">
+      <origin xyz="0.00000 0.08200 0.01600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.00380" length="0.00400"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="base_bolt_3">
+      <origin xyz="-0.05798 0.05798 0.01600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.00380" length="0.00400"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="base_bolt_4">
+      <origin xyz="-0.08200 0.00000 0.01600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.00380" length="0.00400"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="base_bolt_5">
+      <origin xyz="-0.05798 -0.05798 0.01600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.00380" length="0.00400"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="base_bolt_6">
+      <origin xyz="-0.00000 -0.08200 0.01600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.00380" length="0.00400"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="base_bolt_7">
+      <origin xyz="0.05798 -0.05798 0.01600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.00380" length="0.00400"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://fruit_robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="shoulder_link">
+    <inertial>
+      <origin xyz="-4.54557258e-07 -2.46632752e-18 0.0529896956" rpy="0 0 0"/>
+      <mass value="0.8"/>
+      <inertia ixx="0.001436596015" ixy="-6.164921924e-21" ixz="-7.559362142e-09" iyy="0.001350696059" iyz="-2.032050562e-19" izz="0.001017698263"/>
+    </inertial>
+    <visual name="sh_collar">
+      <origin xyz="0.00000 0.00000 0.00900" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.06200" length="0.01800"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="sh_accent">
+      <origin xyz="0.00000 0.00000 0.01800" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.06350" length="0.00500"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="sh_column">
+      <origin xyz="0.00000 0.00000 0.05600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.05200" length="0.07200"/>
+      </geometry>
+      <material name="cobot_pearl_white">
+        <color rgba="0.94 0.95 0.97 1"/>
+      </material>
+    </visual>
+    <visual name="sh_yoke_l">
+      <origin xyz="0.00000 0.03600 0.09200" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.06800 0.01400 0.07000"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="sh_yoke_r">
+      <origin xyz="0.00000 -0.03600 0.09200" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.06800 0.01400 0.07000"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="sh_j2_drum">
+      <origin xyz="0.00000 0.00000 0.12000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.04400" length="0.09600"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="sh_j2_cap_l">
+      <origin xyz="0.00000 0.05000 0.12000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.04000" length="0.00800"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="sh_j2_cap_r">
+      <origin xyz="0.00000 -0.05000 0.12000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.04000" length="0.00800"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="sh_j2_hub_l">
+      <origin xyz="0.00000 0.05500 0.12000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.01800" length="0.00600"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="sh_j2_hub_r">
+      <origin xyz="0.00000 -0.05500 0.12000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.01800" length="0.00600"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://fruit_robot_description/meshes/shoulder_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="upper_arm_link">
+    <inertial>
+      <origin xyz="0.106664876 8.84983057e-19 -4.42491528e-19" rpy="0 0 0"/>
+      <mass value="0.65"/>
+      <inertia ixx="0.0002806189123" ixy="1.188816938e-19" ixz="-3.067889757e-20" iyy="0.004486952662" iyz="-4.49811821e-21" izz="0.004550517599"/>
+    </inertial>
+    <visual name="ua_j2_ring">
+      <origin xyz="0.00000 0.00000 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.03600" length="0.06200"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="ua_core_tube">
+      <origin xyz="0.12500 0.00000 0.00000" rpy="0.00000 1.57080 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02800" length="0.23000"/>
+      </geometry>
+      <material name="cobot_pearl_white">
+        <color rgba="0.94 0.95 0.97 1"/>
+      </material>
+    </visual>
+    <visual name="ua_spine_top">
+      <origin xyz="0.12500 0.00000 0.02600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.19500 0.02200 0.01200"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="ua_spine_bot">
+      <origin xyz="0.12500 0.00000 -0.02500" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.19500 0.02200 0.01000"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="ua_trim_l">
+      <origin xyz="0.12500 0.02850 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.18000 0.00400 0.01400"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="ua_trim_r">
+      <origin xyz="0.12500 -0.02850 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.18000 0.00400 0.01400"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="ua_j3_drum">
+      <origin xyz="0.25000 0.00000 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.03800" length="0.08200"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="ua_j3_cap_l">
+      <origin xyz="0.25000 0.04300 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.03400" length="0.00700"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="ua_j3_cap_r">
+      <origin xyz="0.25000 -0.04300 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.03400" length="0.00700"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="ua_j3_hub_l">
+      <origin xyz="0.25000 0.04700 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.01500" length="0.00500"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="ua_j3_hub_r">
+      <origin xyz="0.25000 -0.04700 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.01500" length="0.00500"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://fruit_robot_description/meshes/upper_arm_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="forearm_link">
+    <inertial>
+      <origin xyz="0.104181797 -3.39933097e-20 -5.43892955e-19" rpy="0 0 0"/>
+      <mass value="0.45"/>
+      <inertia ixx="7.945136985e-05" ixy="-3.798585448e-21" ixz="-2.549868548e-20" iyy="0.002906576386" iyz="4.780309172e-23" izz="0.002885925017"/>
+    </inertial>
+    <visual name="fa_j3_collar">
+      <origin xyz="0.00000 0.00000 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.03000" length="0.05600"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="fa_tube">
+      <origin xyz="0.11000 0.00000 0.00000" rpy="0.00000 1.57080 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02200" length="0.20000"/>
+      </geometry>
+      <material name="cobot_pearl_white">
+        <color rgba="0.94 0.95 0.97 1"/>
+      </material>
+    </visual>
+    <visual name="fa_rib_top">
+      <origin xyz="0.11000 0.00000 0.02100" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.16500 0.01600 0.00900"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="fa_band_1">
+      <origin xyz="0.05500 0.00000 0.00000" rpy="0.00000 1.57080 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02350" length="0.01000"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="fa_band_2">
+      <origin xyz="0.16500 0.00000 0.00000" rpy="0.00000 1.57080 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02350" length="0.01000"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="fa_j4_drum">
+      <origin xyz="0.22000 0.00000 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.03000" length="0.06400"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="fa_j4_cap_l">
+      <origin xyz="0.22000 0.03400 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02600" length="0.00600"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="fa_j4_cap_r">
+      <origin xyz="0.22000 -0.03400 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02600" length="0.00600"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="fa_j4_hub_l">
+      <origin xyz="0.22000 0.03800 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.01200" length="0.00400"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="fa_j4_hub_r">
+      <origin xyz="0.22000 -0.03800 0.00000" rpy="1.57080 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.01200" length="0.00400"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://fruit_robot_description/meshes/forearm_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="wrist_link">
+    <inertial>
+      <origin xyz="0.0280831709 -1.21710368e-18 -4.06240722e-19" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="6.496507476e-05" ixy="-6.836026117e-21" ixz="-2.297890415e-21" iyy="0.0001096800306" iyz="-7.121351309e-22" izz="0.0001360873908"/>
+    </inertial>
+    <visual name="wr_body">
+      <origin xyz="0.02600 0.00000 0.00000" rpy="0.00000 1.57080 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02200" length="0.04400"/>
+      </geometry>
+      <material name="cobot_pearl_white">
+        <color rgba="0.94 0.95 0.97 1"/>
+      </material>
+    </visual>
+    <visual name="wr_led">
+      <origin xyz="0.04600 0.00000 0.00000" rpy="0.00000 1.57080 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02320" length="0.00400"/>
+      </geometry>
+      <material name="cobot_cyan_led">
+        <color rgba="0.05 0.82 0.96 1"/>
+      </material>
+    </visual>
+    <visual name="wr_flange">
+      <origin xyz="0.05500 0.00000 0.00000" rpy="0.00000 1.57080 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02600" length="0.01000"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://fruit_robot_description/meshes/wrist_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_base_link">
+    <inertial>
+      <origin xyz="0.0125 0 0" rpy="0 0 0"/>
+      <mass value="0.15"/>
+      <inertia ixx="0.00023225" ixy="-0" ixz="-0" iyy="2.22625e-05" iyz="-0" izz="0.0002256125"/>
+    </inertial>
+    <visual name="gb_housing">
+      <origin xyz="0.01200 0.00000 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.02400 0.10600 0.03800"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="gb_side_l">
+      <origin xyz="0.01200 0.05400 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.02000 0.00400 0.03000"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="gb_side_r">
+      <origin xyz="0.01200 -0.05400 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.02000 0.00400 0.03000"/>
+      </geometry>
+      <material name="cobot_cobalt_blue">
+        <color rgba="0.08 0.44 0.80 1"/>
+      </material>
+    </visual>
+    <visual name="gb_rail">
+      <origin xyz="0.02500 0.00000 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.00600 0.10200 0.01400"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="gb_accent">
+      <origin xyz="0.01200 0.00000 0.02000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.00500 0.04200 0.00500"/>
+      </geometry>
+      <material name="cobot_amber">
+        <color rgba="0.95 0.45 0.08 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://fruit_robot_description/meshes/gripper_base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_finger_link">
+    <inertial>
+      <origin xyz="0.0385 0 0" rpy="0 0 0"/>
+      <mass value="0.04"/>
+      <inertia ixx="2.4e-06" ixy="-0" ixz="-0" iyy="1.128333333e-05" iyz="-0" izz="9.843333333e-06"/>
+    </inertial>
+    <visual name="lf_carriage">
+      <origin xyz="0.01600 0.00000 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.01400 0.01600 0.02800"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="lf_shank">
+      <origin xyz="0.03400 0.00100 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.03200 0.01100 0.02400"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="lf_accent">
+      <origin xyz="0.03400 0.00700 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.02400 0.00300 0.01600"/>
+      </geometry>
+      <material name="cobot_amber">
+        <color rgba="0.95 0.45 0.08 1"/>
+      </material>
+    </visual>
+    <visual name="left_pad_visual">
+      <origin xyz="0.05500 -0.00100 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.02800 0.01200 0.02800"/>
+      </geometry>
+      <material name="cobot_rubber">
+        <color rgba="0.08 0.09 0.10 1"/>
+      </material>
+    </visual>
+    <collision name="left_shank">
+      <origin xyz="0.0265 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.029 0.012 0.024"/>
+      </geometry>
+    </collision>
+    <collision name="left_pad">
+      <origin xyz="0.055 -0.001 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028 0.012 0.028"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_finger_link">
+    <inertial>
+      <origin xyz="0.0385 0 0" rpy="0 0 0"/>
+      <mass value="0.04"/>
+      <inertia ixx="2.4e-06" ixy="-0" ixz="-0" iyy="1.128333333e-05" iyz="-0" izz="9.843333333e-06"/>
+    </inertial>
+    <visual name="rf_carriage">
+      <origin xyz="0.01600 0.00000 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.01400 0.01600 0.02800"/>
+      </geometry>
+      <material name="cobot_chrome">
+        <color rgba="0.80 0.83 0.87 1"/>
+      </material>
+    </visual>
+    <visual name="rf_shank">
+      <origin xyz="0.03400 -0.00100 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.03200 0.01100 0.02400"/>
+      </geometry>
+      <material name="cobot_gunmetal">
+        <color rgba="0.17 0.19 0.23 1"/>
+      </material>
+    </visual>
+    <visual name="rf_accent">
+      <origin xyz="0.03400 -0.00700 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.02400 0.00300 0.01600"/>
+      </geometry>
+      <material name="cobot_amber">
+        <color rgba="0.95 0.45 0.08 1"/>
+      </material>
+    </visual>
+    <visual name="right_pad_visual">
+      <origin xyz="0.05500 0.00100 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.02800 0.01200 0.02800"/>
+      </geometry>
+      <material name="cobot_rubber">
+        <color rgba="0.08 0.09 0.10 1"/>
+      </material>
+    </visual>
+    <collision name="right_shank">
+      <origin xyz="0.0265 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.029 0.012 0.024"/>
+      </geometry>
+    </collision>
+    <collision name="right_pad">
+      <origin xyz="0.055 0.001 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028 0.012 0.028"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="tool0"/>
+  <joint name="world_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="shoulder_link"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="30" velocity="2"/>
+    <dynamics damping="0.2" friction="0.02"/>
+  </joint>
+  <joint name="joint_2" type="revolute">
+    <parent link="shoulder_link"/>
+    <child link="upper_arm_link"/>
+    <origin xyz="0 0 0.12" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="30" velocity="2"/>
+    <dynamics damping="0.2" friction="0.02"/>
+  </joint>
+  <joint name="joint_3" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0.25 0 0" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-2.356194490192345" upper="2.356194490192345" effort="30" velocity="2"/>
+    <dynamics damping="0.2" friction="0.02"/>
+  </joint>
+  <joint name="joint_4" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="wrist_link"/>
+    <origin xyz="0.22 0 0" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="10" velocity="2"/>
+    <dynamics damping="0.2" friction="0.02"/>
+  </joint>
+  <joint name="gripper_base_joint" type="fixed">
+    <parent link="wrist_link"/>
+    <child link="gripper_base_link"/>
+    <origin xyz="0.06 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="left_finger_joint" type="prismatic">
+    <parent link="gripper_base_link"/>
+    <child link="left_finger_link"/>
+    <origin xyz="0 0.006 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0.05" effort="15" velocity="0.1"/>
+    <dynamics damping="0.2" friction="0.02"/>
+  </joint>
+  <joint name="right_finger_joint" type="prismatic">
+    <parent link="gripper_base_link"/>
+    <child link="right_finger_link"/>
+    <origin xyz="0 -0.006 0" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0" upper="0.05" effort="15" velocity="0.1"/>
+    <dynamics damping="0.2" friction="0.02"/>
+    <mimic joint="left_finger_joint" multiplier="1" offset="0"/>
+  </joint>
+  <joint name="tool_joint" type="fixed">
+    <parent link="gripper_base_link"/>
+    <child link="tool0"/>
+    <origin xyz="0.06 0 0" rpy="0 0 0"/>
+  </joint>
+</robot>

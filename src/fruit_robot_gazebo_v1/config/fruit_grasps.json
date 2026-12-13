@@ -1,0 +1,42 @@
+{
+  "orange": {
+    "open_width_m": 0.096,
+    "closed_width_m": 0.036,
+    "close_time_s": 1.2,
+    "tcp_z_offset_m": -0.005,
+    "hold_command_s": 5.15
+  },
+  "pear": {
+    "open_width_m": 0.099,
+    "closed_width_m": 0.033,
+    "close_time_s": 1.5,
+    "tcp_z_offset_m": 0.014,
+    "hold_command_s": 5.25,
+    "tcp_xy_offset_m": [
+      -0.003,
+      0.009
+    ]
+  },
+  "mango": {
+    "open_width_m": 0.098,
+    "closed_width_m": 0.029,
+    "close_time_s": 1.4,
+    "tcp_z_offset_m": -0.005,
+    "hold_command_s": 5.25,
+    "drop_z_offset_m": -0.035
+  },
+  "apple": {
+    "open_width_m": 0.096,
+    "closed_width_m": 0.035,
+    "close_time_s": 1.3,
+    "tcp_z_offset_m": 0.004,
+    "hold_command_s": 5.25
+  },
+  "dragon_fruit": {
+    "open_width_m": 0.098,
+    "closed_width_m": 0.033,
+    "close_time_s": 1.5,
+    "tcp_z_offset_m": 0.007,
+    "hold_command_s": 5.25
+  }
+}

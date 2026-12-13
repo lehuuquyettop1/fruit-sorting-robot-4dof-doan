@@ -1,0 +1,19 @@
+# ROS 2 build artifacts
+build/
+install/
+log/
+
+# Runtime logs & live experiment outputs
+experiments/live_*/
+*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Backup files
+*.orig
+*.bak
+*~
+.DS_Store
